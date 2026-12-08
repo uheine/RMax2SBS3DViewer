@@ -30,6 +30,8 @@
 		D570E05D1C4B254A24DB76AE /* VideoSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B92925B60BF49CA4B1C2370 /* VideoSource.swift */; };
 		4BBFB1927EA08A877E3A23B1 /* FFmpegSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D751949D1660235FB109AFB /* FFmpegSource.swift */; };
 		754552319FC9F0B2550412C1 /* FFmpegDecoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 221A9DFA261BCE367DF9FFE5 /* FFmpegDecoder.swift */; };
+		9CF98B9A3618C111123598D3 /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CDAD67F5E8E39822D2CE8AA /* AboutView.swift */; };
+		2866C99A280A1D6A33B620C8 /* LGPL-2.1.txt in Resources */ = {isa = PBXBuildFile; fileRef = 2527CCC61442E6B841A2263F /* LGPL-2.1.txt */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -57,6 +59,8 @@
 		3D751949D1660235FB109AFB /* FFmpegSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FFmpegSource.swift"; sourceTree = "<group>"; };
 		221A9DFA261BCE367DF9FFE5 /* FFmpegDecoder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FFmpegDecoder.swift"; sourceTree = "<group>"; };
 		E98B77DA244A1B796EF1FCAC /* FFmpeg-Bridging.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "FFmpeg-Bridging.h"; sourceTree = "<group>"; };
+		0CDAD67F5E8E39822D2CE8AA /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AboutView.swift"; sourceTree = "<group>"; };
+		2527CCC61442E6B841A2263F /* LGPL-2.1.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "LGPL-2.1.txt"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -99,6 +103,8 @@
 		B5D71388509A84411E16FA3E /* RMax2SBS3DViewer-iOS */ = {
 			isa = PBXGroup;
 			children = (
+				2527CCC61442E6B841A2263F /* LGPL-2.1.txt */,
+				0CDAD67F5E8E39822D2CE8AA /* AboutView.swift */,
 				4B92925B60BF49CA4B1C2370 /* VideoSource.swift */,
 				3D751949D1660235FB109AFB /* FFmpegSource.swift */,
 				221A9DFA261BCE367DF9FFE5 /* FFmpegDecoder.swift */,
@@ -205,6 +211,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				2866C99A280A1D6A33B620C8 /* LGPL-2.1.txt in Resources */,
 				E7F4E6D1CF95D601D9E23E0A /* Assets.xcassets in Resources */,
 				00F965BAFEF01CF84A6C4715 /* PrivacyInfo.xcprivacy in Resources */,
 			);
@@ -226,6 +233,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				9CF98B9A3618C111123598D3 /* AboutView.swift in Sources */,
 				D570E05D1C4B254A24DB76AE /* VideoSource.swift in Sources */,
 				4BBFB1927EA08A877E3A23B1 /* FFmpegSource.swift in Sources */,
 				754552319FC9F0B2550412C1 /* FFmpegDecoder.swift in Sources */,

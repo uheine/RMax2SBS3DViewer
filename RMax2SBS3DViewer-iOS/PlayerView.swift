@@ -7,6 +7,7 @@ struct PlayerView: View {
     @ObservedObject var model: PlayerModel
     @State private var photoItems: [PhotosPickerItem] = []
     @State private var showFiles = false
+    @State private var showAbout = false
 
     @AppStorage("show3D") private var show3D = false
     @AppStorage("showLayout") private var showLayout = false
@@ -91,6 +92,13 @@ struct PlayerView: View {
             .background(ExternalDisplayRegistrar().frame(width: 0, height: 0).allowsHitTesting(false))
             .navigationTitle("SBS 3D")
             .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button { showAbout = true } label: { Image(systemName: "info.circle") }
+                        .accessibilityLabel("Über die App")
+                }
+            }
+            .sheet(isPresented: $showAbout) { AboutView() }
         }
         .onChange(of: photoItems) { _, items in
             guard !items.isEmpty else { return }
