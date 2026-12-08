@@ -17,6 +17,16 @@
 		9E39D7749FA960C7F0BEA144 /* StereoRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CCD4FFCCB0CCCDA596D18A7 /* StereoRenderer.swift */; };
 		D3D206A61DBE3EDD61D4E6D5 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B2078A16214EC9D34B42F91 /* AppModel.swift */; };
 		E11E953A243F6DF2D663E897 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = F87C8772BFCABBD51BF82E65 /* PrivacyInfo.xcprivacy */; };
+		7AE091A3F6E58199820CE299 /* iOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51DF4D7130B06DCE195D656A /* iOSApp.swift */; };
+		6260554826F2B960FDC2E81D /* PlayerModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E47DA50CEDBCEABDC415C06A /* PlayerModel.swift */; };
+		F675DE858098CDE24F2124C6 /* PlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CBC07E059260B90A982CB8A /* PlayerView.swift */; };
+		9F07E7FA4D0DFA9B11903FA4 /* ExternalDisplay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C18454F4C81F889A44557B4 /* ExternalDisplay.swift */; };
+		2AC710FB3B4383556806BC4F /* DepthEstimator.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB1F3CB3DEF278E97C769162 /* DepthEstimator.swift */; };
+		A6489AB9769FDC4356347F67 /* StereoRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CCD4FFCCB0CCCDA596D18A7 /* StereoRenderer.swift */; };
+		DB07CDF15C29E67672E48D67 /* SharedState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46524392F1349F4005021E55 /* SharedState.swift */; };
+		07D07D7964A177F25B6B31CA /* DepthAnythingV2SmallF16.mlpackage in Sources */ = {isa = PBXBuildFile; fileRef = BC215262CC197339B77A8D54 /* DepthAnythingV2SmallF16.mlpackage */; };
+		E7F4E6D1CF95D601D9E23E0A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 616FC748517BA00F58639EDC /* Assets.xcassets */; };
+		00F965BAFEF01CF84A6C4715 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = F87C8772BFCABBD51BF82E65 /* PrivacyInfo.xcprivacy */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -33,6 +43,13 @@
 		F3505FB701EB5EF3C425330A /* RokidSBS3DViewer.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = RokidSBS3DViewer.entitlements; sourceTree = "<group>"; };
 		F87C8772BFCABBD51BF82E65 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		FB1F3CB3DEF278E97C769162 /* DepthEstimator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DepthEstimator.swift; sourceTree = "<group>"; };
+		51DF4D7130B06DCE195D656A /* iOSApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iOSApp.swift; sourceTree = "<group>"; };
+		E47DA50CEDBCEABDC415C06A /* PlayerModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerModel.swift; sourceTree = "<group>"; };
+		2CBC07E059260B90A982CB8A /* PlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerView.swift; sourceTree = "<group>"; };
+		8C18454F4C81F889A44557B4 /* ExternalDisplay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExternalDisplay.swift; sourceTree = "<group>"; };
+		41FB9144D9FDC347AB023C56 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		616FC748517BA00F58639EDC /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		9999A9917332E8FAFC681EDD /* RMax2SBS3DViewer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RMax2SBS3DViewer.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -59,6 +76,7 @@
 			children = (
 				4F5106A60A7A84A4C769278B /* Models */,
 				048E8B998CF6C29F1F4AEF4E /* RokidSBS3DViewer */,
+				B5D71388509A84411E16FA3E /* RMax2SBS3DViewer-iOS */,
 				BDC49584C662087D047DADAA /* Products */,
 			);
 			sourceTree = "<group>";
@@ -75,8 +93,22 @@
 			isa = PBXGroup;
 			children = (
 				7231818BDB570CBC14457533 /* RMax2SBS3DViewer.app */,
+				9999A9917332E8FAFC681EDD /* RMax2SBS3DViewer.app */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		B5D71388509A84411E16FA3E /* RMax2SBS3DViewer-iOS */ = {
+			isa = PBXGroup;
+			children = (
+				616FC748517BA00F58639EDC /* Assets.xcassets */,
+				8C18454F4C81F889A44557B4 /* ExternalDisplay.swift */,
+				41FB9144D9FDC347AB023C56 /* Info.plist */,
+				E47DA50CEDBCEABDC415C06A /* PlayerModel.swift */,
+				2CBC07E059260B90A982CB8A /* PlayerView.swift */,
+				51DF4D7130B06DCE195D656A /* iOSApp.swift */,
+			);
+			path = "RMax2SBS3DViewer-iOS";
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -100,6 +132,24 @@
 			productReference = 7231818BDB570CBC14457533 /* RMax2SBS3DViewer.app */;
 			productType = "com.apple.product-type.application";
 		};
+		3A00738C4EF82B1DF033DFE3 /* RMax2SBS3DViewer-iOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D162087D5447E0A9345EF89C /* Build configuration list for PBXNativeTarget "RMax2SBS3DViewer-iOS" */;
+			buildPhases = (
+				78C6E01DEAB368F5C4A74588 /* Sources */,
+				07D0D159B20006AC6509A2E4 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "RMax2SBS3DViewer-iOS";
+			packageProductDependencies = (
+			);
+			productName = RMax2SBS3DViewer;
+			productReference = 9999A9917332E8FAFC681EDD /* RMax2SBS3DViewer.app */;
+			productType = "com.apple.product-type.application";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -110,6 +160,10 @@
 				LastUpgradeCheck = 2720;
 				TargetAttributes = {
 					A0365527B6C81DBDE8653CB8 = {
+						DevelopmentTeam = RA75678CL9;
+						ProvisioningStyle = Automatic;
+					};
+					3A00738C4EF82B1DF033DFE3 = {
 						DevelopmentTeam = RA75678CL9;
 						ProvisioningStyle = Automatic;
 					};
@@ -130,6 +184,7 @@
 			projectRoot = "";
 			targets = (
 				A0365527B6C81DBDE8653CB8 /* RokidSBS3DViewer */,
+				3A00738C4EF82B1DF033DFE3 /* RMax2SBS3DViewer-iOS */,
 			);
 		};
 /* End PBXProject section */
@@ -141,6 +196,15 @@
 			files = (
 				3F08A78D5FE10C23C363224D /* Assets.xcassets in Resources */,
 				E11E953A243F6DF2D663E897 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		07D0D159B20006AC6509A2E4 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E7F4E6D1CF95D601D9E23E0A /* Assets.xcassets in Resources */,
+				00F965BAFEF01CF84A6C4715 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -159,6 +223,21 @@
 				579D1FBB0DBB19CEC704AEA4 /* SharedState.swift in Sources */,
 				9E39D7749FA960C7F0BEA144 /* StereoRenderer.swift in Sources */,
 				9ACBD72618A426D665B370E9 /* main.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		78C6E01DEAB368F5C4A74588 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7AE091A3F6E58199820CE299 /* iOSApp.swift in Sources */,
+				6260554826F2B960FDC2E81D /* PlayerModel.swift in Sources */,
+				F675DE858098CDE24F2124C6 /* PlayerView.swift in Sources */,
+				9F07E7FA4D0DFA9B11903FA4 /* ExternalDisplay.swift in Sources */,
+				2AC710FB3B4383556806BC4F /* DepthEstimator.swift in Sources */,
+				A6489AB9769FDC4356347F67 /* StereoRenderer.swift in Sources */,
+				DB07CDF15C29E67672E48D67 /* SharedState.swift in Sources */,
+				07D07D7964A177F25B6B31CA /* DepthAnythingV2SmallF16.mlpackage in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -356,6 +435,56 @@
 			};
 			name = Debug;
 		};
+		A5FD8F3E2018236A320D7799 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				COREML_CODEGEN_LANGUAGE = None;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "RMax2SBS3DViewer-iOS/Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.2;
+				PRODUCT_BUNDLE_IDENTIFIER = com.uheine.rokid3dview;
+				PRODUCT_MODULE_NAME = RMax2SBS3DViewer_iOS;
+				PRODUCT_NAME = RMax2SBS3DViewer;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		CE8EB6D50F5B5880AE0B0472 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				COREML_CODEGEN_LANGUAGE = None;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "RMax2SBS3DViewer-iOS/Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.2;
+				PRODUCT_BUNDLE_IDENTIFIER = com.uheine.rokid3dview;
+				PRODUCT_MODULE_NAME = RMax2SBS3DViewer_iOS;
+				PRODUCT_NAME = RMax2SBS3DViewer;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -373,6 +502,15 @@
 			buildConfigurations = (
 				D2349D52EC154B7A78B77535 /* Debug */,
 				A5C220612ED443D588BF9CD5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D162087D5447E0A9345EF89C /* Build configuration list for PBXNativeTarget "RMax2SBS3DViewer-iOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A5FD8F3E2018236A320D7799 /* Debug */,
+				CE8EB6D50F5B5880AE0B0472 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
