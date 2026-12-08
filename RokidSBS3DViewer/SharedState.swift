@@ -12,6 +12,14 @@ struct StereoSettings {
     var zoom: Float = 1              // Bildgröße relativ zur Augenhälfte
     var offsetX: Float = 0           // Verschiebung nach rechts (Anteil der Augenbreite)
     var offsetY: Float = 0           // Verschiebung nach oben (Anteil der Augenhöhe)
+    var sourceLayout = SourceLayout.mono
+}
+
+/// Aufbau des Quellbilds. Ist es schon Side-by-Side, werden die Hälften nur durchgereicht.
+enum SourceLayout: Int {
+    case mono = 0                    // normales 2D-Bild: Tiefe schätzen, zwei Ansichten rechnen
+    case fullSBS = 1                 // links | rechts, jede Hälfte in voller Breite (z. B. 3840×1080)
+    case halfSBS = 2                 // links | rechts, jede Hälfte auf halbe Breite gestaucht
 }
 
 /// Thread-sicherer Behälter für einen Wert.

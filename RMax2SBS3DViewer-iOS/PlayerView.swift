@@ -5,72 +5,122 @@ import UniformTypeIdentifiers
 
 struct PlayerView: View {
     @ObservedObject var model: PlayerModel
-    @State private var photoItem: PhotosPickerItem?
+    @State private var photoItems: [PhotosPickerItem] = []
     @State private var showFiles = false
-    @State private var loading = false
+
+    @AppStorage("show3D") private var show3D = false
+    @AppStorage("showLayout") private var showLayout = false
+    @AppStorage("showStatus") private var showStatus = false
 
     var body: some View {
         NavigationStack {
-            Form {
-                Section {
+            VStack(spacing: 0) {
+                // Oben fest: Vorschau, Wiedergabe, Steuerfläche. Darunter scrollen die Einstellungen.
+                VStack(spacing: 10) {
                     PreviewView(model: model)
                         .aspectRatio(32 / 9, contentMode: .fit)
-                        .listRowInsets(EdgeInsets())
+                        .clipShape(RoundedRectangle(cornerRadius: 8))
                     if let title = model.videoTitle {
                         Text(title).font(.headline).lineLimit(1)
                         transport
+                        ControlPad(model: model)
                     }
-                    HStack {
-                        PhotosPicker(selection: $photoItem, matching: .videos) {
-                            Label("Fotos", systemImage: "photo.on.rectangle")
+                }
+                .padding(.horizontal)
+                .padding(.bottom, 6)
+
+                Form {
+                    Section {
+                        HStack {
+                            PhotosPicker(selection: $photoItems, matching: .videos) {
+                                Label("Fotos", systemImage: "photo.on.rectangle")
+                            }
+                            Spacer()
+                            Button { showFiles = true } label: {
+                                Label("Dateien", systemImage: "folder")
+                            }
                         }
-                        Spacer()
-                        Button { showFiles = true } label: {
-                            Label("Dateien", systemImage: "folder")
+                        .buttonStyle(.bordered)
+                        .disabled(model.isLoading)
+                    }
+
+                    Section {
+                        if show3D {
+                            Picker("Quelle", selection: $model.sourceLayout) {
+                                Text("2D").tag(SourceLayout.mono)
+                                Text("SBS").tag(SourceLayout.fullSBS)
+                                Text("Half-SBS").tag(SourceLayout.halfSBS)
+                            }
+                            .pickerStyle(.segmented)
+                            // Nur für 2D-Quellen: Tiefe schätzen und daraus zwei Ansichten rechnen.
+                            Group {
+                                slider("Stärke", value: $model.strength, range: 0...0.06, format: "%.3f")
+                                slider("Konvergenz", value: $model.convergence, range: 0...1, format: "%.2f")
+                                slider("Glättung", value: $model.smoothing, range: 0...0.95, format: "%.2f")
+                                Toggle("Tiefenkarte anzeigen", isOn: $model.showDepth)
+                            }
+                            .disabled(model.sourceLayout != .mono)
+                            Toggle("Augen tauschen", isOn: $model.swapEyes)
+                            Toggle("Brille streckt Hälften", isOn: $model.stretchedEyes)
                         }
-                    }
-                    .buttonStyle(.bordered)
-                    .disabled(loading)
-                }
+                    } header: { header("3D", isOpen: $show3D) }
 
-                Section("3D") {
-                    slider("Stärke", value: $model.strength, range: 0...0.06, format: "%.3f")
-                    slider("Konvergenz", value: $model.convergence, range: 0...1, format: "%.2f")
-                    slider("Glättung", value: $model.smoothing, range: 0...0.95, format: "%.2f")
-                    Toggle("Augen tauschen", isOn: $model.swapEyes)
-                    Toggle("Tiefenkarte anzeigen", isOn: $model.showDepth)
-                    Toggle("Brille streckt Hälften", isOn: $model.stretchedEyes)
-                }
+                    Section {
+                        if showLayout {
+                            slider("Größe", value: $model.zoom, range: 0.3...1.5, format: "%.0f%%", factor: 100)
+                            slider("Horizontal", value: $model.offsetX, range: -0.5...0.5, format: "%+.2f")
+                            slider("Vertikal", value: $model.offsetY, range: -0.5...0.5, format: "%+.2f")
+                            Button("Zurücksetzen") { model.resetLayout() }
+                        }
+                    } header: { header("Bild", isOpen: $showLayout) }
 
-                Section("Bild") {
-                    slider("Größe", value: $model.zoom, range: 0.3...1.5, format: "%.0f%%", factor: 100)
-                    slider("Horizontal", value: $model.offsetX, range: -0.5...0.5, format: "%+.2f")
-                    slider("Vertikal", value: $model.offsetY, range: -0.5...0.5, format: "%+.2f")
-                    Button("Zurücksetzen") { model.resetLayout() }
-                }
-
-                Section("Status") {
-                    Text(model.status)
-                    Label(model.glasses ?? "Keine Brille angeschlossen",
-                          systemImage: model.glasses == nil ? "eyeglasses.slash" : "eyeglasses")
-                        .font(.caption)
-                    Text(model.modelStatus).font(.caption).foregroundStyle(.secondary)
-                    if !model.stats.isEmpty {
-                        Text(model.stats).font(.caption.monospacedDigit()).foregroundStyle(.secondary)
-                    }
+                    Section {
+                        if showStatus {
+                            Text(model.status)
+                            Label(model.glasses ?? "Keine Brille angeschlossen",
+                                  systemImage: model.glasses == nil ? "eyeglasses.slash" : "eyeglasses")
+                                .font(.caption)
+                            Text(model.displayDiagnosis).font(.caption).foregroundStyle(.secondary)
+                            Text(model.modelStatus).font(.caption).foregroundStyle(.secondary)
+                            if !model.stats.isEmpty {
+                                Text(model.stats).font(.caption.monospacedDigit()).foregroundStyle(.secondary)
+                            }
+                        }
+                    } header: { header("Status", isOpen: $showStatus) }
                 }
             }
+            .background(ExternalDisplayRegistrar().frame(width: 0, height: 0).allowsHitTesting(false))
             .navigationTitle("SBS 3D")
             .navigationBarTitleDisplayMode(.inline)
         }
-        .onChange(of: photoItem) { _, item in
-            guard let item else { return }
-            Task { await loadPhoto(item) }
+        .onChange(of: photoItems) { _, items in
+            guard !items.isEmpty else { return }
+            Task { await model.play(entries: items.map { .photo($0) }) }
+            photoItems = []
         }
-        .fileImporter(isPresented: $showFiles, allowedContentTypes: [.movie]) { result in
-            guard case .success(let url) = result else { return }
-            Task { await model.open(url: url, title: url.lastPathComponent, securityScoped: true) }
+        .fileImporter(isPresented: $showFiles, allowedContentTypes: [.movie, .item],
+                      allowsMultipleSelection: true) { result in
+            guard case .success(let urls) = result else { return }
+            // Nach Namen sortiert, damit Folgen in der richtigen Reihenfolge laufen.
+            let sorted = urls.sorted { $0.lastPathComponent.localizedStandardCompare($1.lastPathComponent) == .orderedAscending }
+            Task { await model.play(entries: sorted.map { .file($0) }) }
         }
+    }
+
+    /// Abschnittskopf zum Auf- und Zuklappen.
+    private func header(_ title: String, isOpen: Binding<Bool>) -> some View {
+        Button {
+            withAnimation(.snappy) { isOpen.wrappedValue.toggle() }
+        } label: {
+            HStack {
+                Text(title)
+                Spacer()
+                Image(systemName: "chevron.right")
+                    .rotationEffect(.degrees(isOpen.wrappedValue ? 90 : 0))
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
     }
 
     private var transport: some View {
@@ -93,21 +143,6 @@ struct PlayerView: View {
             }
             .buttonStyle(.borderless)
             .font(.caption.monospacedDigit())
-        }
-    }
-
-    private func loadPhoto(_ item: PhotosPickerItem) async {
-        loading = true
-        defer { loading = false; photoItem = nil }
-        model.status = "Video wird geladen …"
-        do {
-            guard let movie = try await item.loadTransferable(type: Movie.self) else {
-                model.status = "Video konnte nicht geladen werden"
-                return
-            }
-            await model.open(url: movie.url, title: "Video aus Fotos", securityScoped: false)
-        } catch {
-            model.status = "Video konnte nicht geladen werden: \(error.localizedDescription)"
         }
     }
 
@@ -170,4 +205,61 @@ struct PreviewView: UIViewRepresentable {
     }
 
     func updateUIView(_ view: MTKView, context: Context) {}
+}
+
+/// Große Fläche zum Steuern ohne Hinsehen: Tippen = Pause/Play, waagerecht wischen = spulen,
+/// dreimal tippen = nächstes Video der Liste.
+/// Kurzes Wischen springt 10 s, ein Wisch über die ganze Breite 3 Minuten.
+struct ControlPad: View {
+    @ObservedObject var model: PlayerModel
+    @State private var dragWidth: CGFloat?
+
+    var body: some View {
+        GeometryReader { geo in
+            ZStack {
+                RoundedRectangle(cornerRadius: 16).fill(Color(.tertiarySystemFill))
+                if let dx = dragWidth {
+                    let delta = Self.seconds(for: dx, width: geo.size.width)
+                    VStack(spacing: 4) {
+                        Image(systemName: delta < 0 ? "backward.fill" : "forward.fill").font(.title)
+                        Text(String(format: "%+.0f s", delta)).font(.title2.monospacedDigit().bold())
+                    }
+                } else {
+                    VStack(spacing: 6) {
+                        Image(systemName: model.isPlaying ? "pause.fill" : "play.fill").font(.largeTitle)
+                        Text("Tippen: Pause/Play · Wischen: Spulen · 3× Tippen: Nächstes")
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
+                }
+            }
+            .contentShape(Rectangle())
+            .onTapGesture(count: 3) {
+                UIImpactFeedbackGenerator(style: .heavy).impactOccurred()
+                Task { await model.nextVideo() }
+            }
+            .onTapGesture {
+                UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                model.togglePlay()
+            }
+            .gesture(
+                DragGesture(minimumDistance: 15)
+                    .onChanged { dragWidth = $0.translation.width }
+                    .onEnded { value in
+                        dragWidth = nil
+                        let delta = Self.seconds(for: value.translation.width, width: geo.size.width)
+                        UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+                        model.skip(delta)
+                    }
+            )
+        }
+        .frame(height: 140)
+    }
+
+    /// Wischweite in Sekunden: mindestens 10 s, in 5-s-Schritten bis 180 s bei voller Breite.
+    static func seconds(for dx: CGFloat, width: CGFloat) -> Double {
+        let raw = Double(dx / max(width, 1)) * 180
+        let stepped = (raw / 5).rounded() * 5
+        let magnitude = max(10, abs(stepped))
+        return dx < 0 ? -magnitude : magnitude
+    }
 }

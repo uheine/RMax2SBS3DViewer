@@ -9,3 +9,4 @@ promo/tiktok/.venv/
 __pycache__/
 .claude/
 CLAUDE.md
+Vendor/

@@ -28,6 +28,7 @@ final class StereoRenderer: NSObject, MTKViewDelegate {
         var zoom: Float
         var offsetX: Float
         var offsetY: Float
+        var sourceLayout: Float
     }
 
     init?(view: MTKView, frames: FrameStore, depth: DepthEstimator,
@@ -89,18 +90,23 @@ final class StereoRenderer: NSObject, MTKViewDelegate {
 
         let s = settings.get()
         let size = view.drawableSize
+        // Seitenverhältnis des Bilds für ein Auge. Bei Full-SBS ist es eine Hälfte der Breite,
+        // bei Half-SBS steht die gestauchte Hälfte für das ganze Bild.
+        var srcAspect = Float(w) / Float(max(h, 1))
+        if s.sourceLayout == .fullSBS { srcAspect /= 2 }
         let screenAspect = Float(size.width / max(size.height, 1))
         var u = Uniforms(
             strength: s.strength,
             convergence: s.convergence,
-            srcAspect: Float(w) / Float(max(h, 1)),
+            srcAspect: srcAspect,
             eyeAspect: s.stretchedEyes ? screenAspect : screenAspect / 2,
             swapEyes: s.swapEyes ? 1 : 0,
             showDepth: s.showDepth ? 1 : 0,
             hasDepth: depthTexture == nil ? 0 : 1,
             zoom: max(s.zoom, 0.05),
             offsetX: s.offsetX,
-            offsetY: s.offsetY
+            offsetY: s.offsetY,
+            sourceLayout: Float(s.sourceLayout.rawValue)
         )
 
         pass.colorAttachments[0].clearColor = MTLClearColor(red: 0, green: 0, blue: 0, alpha: 1)
@@ -159,6 +165,7 @@ enum Shaders {
         float strength; float convergence; float srcAspect; float eyeAspect;
         float swapEyes; float showDepth; float hasDepth;
         float zoom; float offsetX; float offsetY;
+        float sourceLayout;
     };
 
     // 1 = nah, 0 = fern. Ohne Modell: unten im Bild = nah.
@@ -183,6 +190,13 @@ enum Shaders {
         float2 centered = (e - 0.5 - float2(u.offsetX, -u.offsetY)) / u.zoom;
         float2 suv = centered * scale + 0.5;
         if (any(suv < 0.0) || any(suv > 1.0)) return float4(0.0, 0.0, 0.0, 1.0);
+
+        // Quelle ist schon SBS: passende Hälfte für jedes Auge nehmen.
+        if (u.sourceLayout > 0.5) {
+            bool rightHalf = (u.swapEyes > 0.5) ? !right : right;
+            float2 h = float2(suv.x * 0.5 + (rightHalf ? 0.5 : 0.0), suv.y);
+            return float4(color.sample(s, h).rgb, 1.0);
+        }
 
         if (u.showDepth > 0.5) {
             float d = depthAt(depth, s, suv, u);

@@ -25,6 +25,7 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
     func application(_ application: UIApplication,
                      configurationForConnecting session: UISceneSession,
                      options: UIScene.ConnectionOptions) -> UISceneConfiguration {
+        MainActor.assumeIsolated { DisplayLog.note("Anfrage \(session.role.rawValue)") }
         if session.role == .windowExternalDisplayNonInteractive {
             let config = UISceneConfiguration(name: "External", sessionRole: session.role)
             config.delegateClass = ExternalSceneDelegate.self
