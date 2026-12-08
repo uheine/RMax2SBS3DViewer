@@ -1,10 +1,16 @@
-// Erzeugt die PNGs für RokidSBS3DViewer/Assets.xcassets/AppIcon.appiconset.
-// Aufruf: swift scripts/make_icon.swift
+// Erzeugt die App-Icons.
+//   swift scripts/make_icon.swift       → macOS: RokidSBS3DViewer/Assets.xcassets/AppIcon.appiconset
+//   swift scripts/make_icon.swift ios   → iOS: RMax2SBS3DViewer-iOS/Assets.xcassets/AppIcon.appiconset
+// Das iOS-Icon füllt die ganze Fläche und hat keinen Alphakanal (App Store verlangt das);
+// die abgerundeten Ecken setzt iOS selbst.
 import AppKit
 
-let out = URL(fileURLWithPath: "RokidSBS3DViewer/Assets.xcassets/AppIcon.appiconset")
+let forIOS = CommandLine.arguments.dropFirst().first == "ios"
+let out = URL(fileURLWithPath: forIOS
+    ? "RMax2SBS3DViewer-iOS/Assets.xcassets/AppIcon.appiconset"
+    : "RokidSBS3DViewer/Assets.xcassets/AppIcon.appiconset")
 
-func render(_ px: Int) -> Data {
+func render(_ px: Int, fullBleed: Bool = false) -> Data {
     let s = CGFloat(px)
     let rep = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: px, pixelsHigh: px,
                                bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true,
@@ -15,9 +21,10 @@ func render(_ px: Int) -> Data {
     let ctx = NSGraphicsContext.current!.cgContext
 
     // macOS-Icon-Raster: 824/1024 Inhaltsfläche, Eckenradius ~185/1024.
-    let inset = s * 100 / 1024
+    // iOS: volle Fläche, eckig.
+    let inset = fullBleed ? 0 : s * 100 / 1024
     let body = CGRect(x: inset, y: inset, width: s - 2 * inset, height: s - 2 * inset)
-    let radius = body.width * 0.225
+    let radius = fullBleed ? 0 : body.width * 0.225
     let shape = CGPath(roundedRect: body, cornerWidth: radius, cornerHeight: radius, transform: nil)
 
     // Hintergrund: dunkler Verlauf.
@@ -67,7 +74,26 @@ func render(_ px: Int) -> Data {
     ctx.restoreGState()
 
     NSGraphicsContext.restoreGraphicsState()
-    return rep.representation(using: .png, properties: [:])!
+    return fullBleed ? opaquePNG(rep.cgImage!) : rep.representation(using: .png, properties: [:])!
+}
+
+/// Schreibt ein Bild als PNG ohne Alphakanal (RGB, deckend).
+func opaquePNG(_ image: CGImage) -> Data {
+    let ctx = CGContext(data: nil, width: image.width, height: image.height, bitsPerComponent: 8,
+                        bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(),
+                        bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue)!
+    ctx.draw(image, in: CGRect(x: 0, y: 0, width: image.width, height: image.height))
+    let data = NSMutableData()
+    let dest = CGImageDestinationCreateWithData(data, "public.png" as CFString, 1, nil)!
+    CGImageDestinationAddImage(dest, ctx.makeImage()!, nil)
+    CGImageDestinationFinalize(dest)
+    return data as Data
+}
+
+if forIOS {
+    try! render(1024, fullBleed: true).write(to: out.appendingPathComponent("icon_1024.png"))
+    print("iOS-AppIcon erzeugt: \(out.path)")
+    exit(0)
 }
 
 var images: [[String: String]] = []
