@@ -15,7 +15,7 @@ struct PlayerView: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 0) {
-                // Oben fest: Vorschau, Wiedergabe, Steuerfläche. Darunter scrollen die Einstellungen.
+                // Oben fest: Vorschau, Wiedergabe, Auswahl, Steuerfläche. Darunter scrollen die Einstellungen.
                 VStack(spacing: 10) {
                     PreviewView(model: model)
                         .aspectRatio(32 / 9, contentMode: .fit)
@@ -23,6 +23,19 @@ struct PlayerView: View {
                     if let title = model.videoTitle {
                         Text(title).font(.headline).lineLimit(1)
                         transport
+                    }
+                    HStack {
+                        PhotosPicker(selection: $photoItems, matching: .videos) {
+                            Label("Fotos", systemImage: "photo.on.rectangle")
+                        }
+                        Spacer()
+                        Button { showFiles = true } label: {
+                            Label("Dateien", systemImage: "folder")
+                        }
+                    }
+                    .buttonStyle(.bordered)
+                    .disabled(model.isLoading)
+                    if model.videoTitle != nil {
                         ControlPad(model: model)
                     }
                 }
@@ -30,20 +43,6 @@ struct PlayerView: View {
                 .padding(.bottom, 6)
 
                 Form {
-                    Section {
-                        HStack {
-                            PhotosPicker(selection: $photoItems, matching: .videos) {
-                                Label("Fotos", systemImage: "photo.on.rectangle")
-                            }
-                            Spacer()
-                            Button { showFiles = true } label: {
-                                Label("Dateien", systemImage: "folder")
-                            }
-                        }
-                        .buttonStyle(.bordered)
-                        .disabled(model.isLoading)
-                    }
-
                     Section {
                         if show3D {
                             Picker("Quelle", selection: $model.sourceLayout) {
@@ -208,11 +207,13 @@ struct PreviewView: UIViewRepresentable {
 }
 
 /// Große Fläche zum Steuern ohne Hinsehen: Tippen = Pause/Play, waagerecht wischen = spulen,
-/// dreimal tippen = nächstes Video der Liste.
+/// zweimal tippen = nächstes Video, dreimal tippen = an den Anfang bzw. vorheriges Video,
+/// halten = Liste zur Auswahl.
 /// Kurzes Wischen springt 10 s, ein Wisch über die ganze Breite 3 Minuten.
 struct ControlPad: View {
     @ObservedObject var model: PlayerModel
     @State private var dragWidth: CGFloat?
+    @State private var showList = false
 
     var body: some View {
         GeometryReader { geo in
@@ -227,13 +228,22 @@ struct ControlPad: View {
                 } else {
                     VStack(spacing: 6) {
                         Image(systemName: model.isPlaying ? "pause.fill" : "play.fill").font(.largeTitle)
-                        Text("Tippen: Pause/Play · Wischen: Spulen · 3× Tippen: Nächstes")
+                        Text("Tippen: Pause/Play · Wischen: Spulen · Halten: Liste\n2× Tippen: Nächstes · 3× Tippen: Anfang/Vorheriges")
+                            .multilineTextAlignment(.center)
                             .font(.caption).foregroundStyle(.secondary)
                     }
                 }
             }
             .contentShape(Rectangle())
+            .onLongPressGesture(minimumDuration: 0.5) {
+                UIImpactFeedbackGenerator(style: .heavy).impactOccurred()
+                showList = true
+            }
             .onTapGesture(count: 3) {
+                UIImpactFeedbackGenerator(style: .heavy).impactOccurred()
+                Task { await model.previousVideo() }
+            }
+            .onTapGesture(count: 2) {
                 UIImpactFeedbackGenerator(style: .heavy).impactOccurred()
                 Task { await model.nextVideo() }
             }
@@ -252,7 +262,11 @@ struct ControlPad: View {
                     }
             )
         }
-        .frame(height: 140)
+        .frame(height: 230)
+        .sheet(isPresented: $showList) {
+            PlaylistSheet(model: model)
+                .presentationDetents([.medium, .large])
+        }
     }
 
     /// Wischweite in Sekunden: mindestens 10 s, in 5-s-Schritten bis 180 s bei voller Breite.
@@ -261,5 +275,48 @@ struct ControlPad: View {
         let stepped = (raw / 5).rounded() * 5
         let magnitude = max(10, abs(stepped))
         return dx < 0 ? -magnitude : magnitude
+    }
+}
+
+/// Wiedergabeliste zum direkten Anspringen eines Videos.
+struct PlaylistSheet: View {
+    @ObservedObject var model: PlayerModel
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            Group {
+                if model.playlistTitles.isEmpty {
+                    ContentUnavailableView("Keine Liste", systemImage: "list.bullet",
+                                           description: Text("In Fotos oder Dateien mehrere Videos auswählen."))
+                } else {
+                    ScrollViewReader { proxy in
+                        List(Array(model.playlistTitles.enumerated()), id: \.offset) { index, title in
+                            Button {
+                                Task { await model.select(index: index) }
+                                dismiss()
+                            } label: {
+                                HStack {
+                                    Text("\(index + 1)").monospacedDigit().foregroundStyle(.secondary)
+                                    Text(title).lineLimit(2)
+                                    Spacer()
+                                    if index == model.playlistIndex {
+                                        Image(systemName: "play.fill").foregroundStyle(.tint)
+                                    }
+                                }
+                            }
+                            .foregroundStyle(.primary)
+                            .id(index)
+                        }
+                        .onAppear { proxy.scrollTo(model.playlistIndex, anchor: .center) }
+                    }
+                }
+            }
+            .navigationTitle("Wiedergabeliste")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) { Button("Fertig") { dismiss() } }
+            }
+        }
     }
 }

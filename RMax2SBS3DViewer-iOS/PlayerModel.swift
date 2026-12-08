@@ -91,13 +91,43 @@ final class PlayerModel: ObservableObject {
     }
 
     private var playlist: [PlaylistEntry] = []
-    private var playlistIndex = 0
+    @Published private(set) var playlistIndex = 0
+    /// Namen der Listeneinträge für die Auswahl.
+    @Published private(set) var playlistTitles: [String] = []
 
     /// Neue Liste übernehmen und das erste Video starten.
     func play(entries: [PlaylistEntry]) async {
         guard !entries.isEmpty else { return }
         playlist = entries
         playlistIndex = 0
+        var photoNumber = 0
+        playlistTitles = entries.map {
+            switch $0 {
+            case .file(let url): return url.lastPathComponent
+            case .photo:
+                photoNumber += 1
+                return "Video \(photoNumber) aus Fotos"
+            }
+        }
+        await openCurrent()
+    }
+
+    /// Wie bei einem CD-Spieler: läuft das Video schon länger als 3 s, zurück an den Anfang,
+    /// sonst zum vorherigen Video der Liste (vom ersten aus zum letzten).
+    func previousVideo() async {
+        guard !isLoading else { return }
+        if position > 3 || playlist.count < 2 {
+            seek(to: 0)
+            return
+        }
+        playlistIndex = (playlistIndex - 1 + playlist.count) % playlist.count
+        await openCurrent()
+    }
+
+    /// Bestimmtes Video der Liste starten.
+    func select(index: Int) async {
+        guard playlist.indices.contains(index), !isLoading else { return }
+        playlistIndex = index
         await openCurrent()
     }
 
