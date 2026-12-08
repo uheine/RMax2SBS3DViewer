@@ -31,12 +31,20 @@ open RokidSBS3DViewer.xcodeproj
 
 Danach in Xcode das eigene Team zum Signieren eintragen und bauen. `scripts/export.sh dmg` erzeugt eine signierte DMG, `scripts/export.sh appstore` ein Paket für App Store Connect.
 
+Für die iPhone-App (Scheme `RMax2SBS3DViewer-iOS`) braucht man zusätzlich FFmpeg. Damit spielt die App MKV, AVI und andere Formate ab, die iOS selbst nicht kann. FFmpeg liegt ebenfalls nicht im Repository. Das Skript lädt die Quellen von ffmpeg.org und baut sie für iPhone und Simulator:
+
+```bash
+scripts/build_ffmpeg.sh
+```
+
+Das dauert ein paar Minuten. Die Bibliotheken landen in `Vendor/FFmpeg`. Gebaut werden nur die LGPL-Teile und nur die Demuxer und Decoder, die der Player braucht. Eine andere Version wählt man mit `FFMPEG_VERSION=9.0.3 scripts/build_ffmpeg.sh`. Fehlt dieser Schritt, bricht der iOS-Build ab, weil er die FFmpeg-Header nicht findet.
+
 ## Datenschutz
 
 Die Tiefenschätzung läuft komplett auf dem Mac. Die App schickt keine Bilder ins Netz und sammelt keine Daten.
 
 ## Lizenz
 
-MIT, siehe [LICENSE](LICENSE). Für das Tiefenmodell gilt die Lizenz, die Apple auf der Hugging-Face-Seite des Modells angibt.
+MIT, siehe [LICENSE](LICENSE). Für das Tiefenmodell gilt die Lizenz, die Apple auf der Hugging-Face-Seite des Modells angibt. FFmpeg steht unter der LGPL 2.1 (oder neuer) und wird statisch in die iPhone-App gelinkt.
 
 Rokid und Rokid Max sind Marken ihrer jeweiligen Inhaber. RMax2SBS3DViewer ist keine offizielle App von Rokid.
