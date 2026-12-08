@@ -124,6 +124,16 @@ final class PlayerModel: ObservableObject {
         await openCurrent()
     }
 
+    /// Am Ende eines Videos das nächste der Liste starten; nach dem letzten anhalten.
+    private func videoEnded() {
+        guard playlistIndex + 1 < playlist.count else {
+            pause()
+            status = playlist.count > 1 ? "Liste zu Ende" : "Video zu Ende"
+            return
+        }
+        Task { await nextVideo() }
+    }
+
     /// Bestimmtes Video der Liste starten.
     func select(index: Int) async {
         guard playlist.indices.contains(index), !isLoading else { return }
@@ -189,7 +199,7 @@ final class PlayerModel: ObservableObject {
         let size = newSource.displaySize
         sourceLayout = size.width / max(size.height, 1) >= 3 ? .fullSBS : .mono
         duration = newSource.duration
-        newSource.onEnd = { [weak self] in self?.pause() }
+        newSource.onEnd = { [weak self] in self?.videoEnded() }
         source = newSource
         frames.clear()
         videoTitle = title
