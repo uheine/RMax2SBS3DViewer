@@ -1,13 +1,13 @@
 // Erzeugt die App-Icons.
 //   swift scripts/make_icon.swift       → macOS: RokidSBS3DViewer/Assets.xcassets/AppIcon.appiconset
-//   swift scripts/make_icon.swift ios   → iOS: RMax2SBS3DViewer-iOS/Assets.xcassets/AppIcon.appiconset
+//   swift scripts/make_icon.swift ios   → iOS: RMax3DiOS/Assets.xcassets/AppIcon.appiconset
 // Das iOS-Icon füllt die ganze Fläche und hat keinen Alphakanal (App Store verlangt das);
 // die abgerundeten Ecken setzt iOS selbst.
 import AppKit
 
 let forIOS = CommandLine.arguments.dropFirst().first == "ios"
 let out = URL(fileURLWithPath: forIOS
-    ? "RMax2SBS3DViewer-iOS/Assets.xcassets/AppIcon.appiconset"
+    ? "RMax3DiOS/Assets.xcassets/AppIcon.appiconset"
     : "RokidSBS3DViewer/Assets.xcassets/AppIcon.appiconset")
 
 func render(_ px: Int, fullBleed: Bool = false) -> Data {

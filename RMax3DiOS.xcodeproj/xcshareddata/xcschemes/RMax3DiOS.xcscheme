@@ -15,9 +15,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "3A00738C4EF82B1DF033DFE3"
-               BuildableName = "RMax2SBS3DViewer.app"
-               BlueprintName = "RMax2SBS3DViewer-iOS"
-               ReferencedContainer = "container:RokidSBS3DViewer.xcodeproj">
+               BuildableName = "RMax3DiOS.app"
+               BlueprintName = "RMax3DiOS"
+               ReferencedContainer = "container:RMax3DiOS.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -31,9 +31,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "3A00738C4EF82B1DF033DFE3"
-            BuildableName = "RMax2SBS3DViewer.app"
-            BlueprintName = "RMax2SBS3DViewer-iOS"
-            ReferencedContainer = "container:RokidSBS3DViewer.xcodeproj">
+            BuildableName = "RMax3DiOS.app"
+            BlueprintName = "RMax3DiOS"
+            ReferencedContainer = "container:RMax3DiOS.xcodeproj">
          </BuildableReference>
       </MacroExpansion>
       <Testables>
@@ -54,9 +54,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "3A00738C4EF82B1DF033DFE3"
-            BuildableName = "RMax2SBS3DViewer.app"
-            BlueprintName = "RMax2SBS3DViewer-iOS"
-            ReferencedContainer = "container:RokidSBS3DViewer.xcodeproj">
+            BuildableName = "RMax3DiOS.app"
+            BlueprintName = "RMax3DiOS"
+            ReferencedContainer = "container:RMax3DiOS.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -71,9 +71,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "3A00738C4EF82B1DF033DFE3"
-            BuildableName = "RMax2SBS3DViewer.app"
-            BlueprintName = "RMax2SBS3DViewer-iOS"
-            ReferencedContainer = "container:RokidSBS3DViewer.xcodeproj">
+            BuildableName = "RMax3DiOS.app"
+            BlueprintName = "RMax3DiOS"
+            ReferencedContainer = "container:RMax3DiOS.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

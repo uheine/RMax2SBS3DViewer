@@ -31,10 +31,14 @@ open RokidSBS3DViewer.xcodeproj
 
 Danach in Xcode das eigene Team zum Signieren eintragen und bauen. `scripts/export.sh dmg` erzeugt eine signierte DMG, `scripts/export.sh appstore` ein Paket für App Store Connect.
 
-Für die iPhone-App (Scheme `RMax2SBS3DViewer-iOS`) braucht man zusätzlich FFmpeg. Damit spielt die App MKV, AVI und andere Formate ab, die iOS selbst nicht kann. FFmpeg liegt ebenfalls nicht im Repository. Das Skript lädt die Quellen von ffmpeg.org und baut sie für iPhone und Simulator:
+Die iPhone-App RMax3DiOS hat ein eigenes Projekt, `RMax3DiOS.xcodeproj`. Ihr Code liegt in `RMax3DiOS/`, der Code der Mac-App in `RokidSBS3DViewer/`. Was beide nutzen (Tiefenschätzung, SBS-Renderer, Datenschutzangaben), steht in `Shared/`, das Modell in `Models/`.
+
+Die iPhone-App braucht zusätzlich FFmpeg. Damit spielt sie MKV, AVI und andere Formate ab, die iOS selbst nicht kann. FFmpeg liegt ebenfalls nicht im Repository. Das Skript lädt die Quellen von ffmpeg.org und baut sie für iPhone und Simulator:
 
 ```bash
+scripts/download_model.sh
 scripts/build_ffmpeg.sh
+open RMax3DiOS.xcodeproj
 ```
 
 Das dauert ein paar Minuten. Die Bibliotheken landen in `Vendor/FFmpeg`. Gebaut werden nur die LGPL-Teile und nur die Demuxer und Decoder, die der Player braucht. Eine andere Version wählt man mit `FFMPEG_VERSION=9.0.3 scripts/build_ffmpeg.sh`. Fehlt dieser Schritt, bricht der iOS-Build ab, weil er die FFmpeg-Header nicht findet.
