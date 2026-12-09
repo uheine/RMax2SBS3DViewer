@@ -386,10 +386,10 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.2;
-				PRODUCT_BUNDLE_IDENTIFIER = com.uheine.rokid3dview;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.uheine.rmax3dios;
 				PRODUCT_MODULE_NAME = RMax2SBS3DViewer_iOS;
-				PRODUCT_NAME = RMax2SBS3DViewer;
+				PRODUCT_NAME = RMax3DiOS;
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -423,10 +423,10 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.2;
-				PRODUCT_BUNDLE_IDENTIFIER = com.uheine.rokid3dview;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.uheine.rmax3dios;
 				PRODUCT_MODULE_NAME = RMax2SBS3DViewer_iOS;
-				PRODUCT_NAME = RMax2SBS3DViewer;
+				PRODUCT_NAME = RMax3DiOS;
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SWIFT_EMIT_LOC_STRINGS = YES;
