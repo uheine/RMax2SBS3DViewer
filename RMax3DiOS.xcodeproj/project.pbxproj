@@ -9,40 +9,40 @@
 /* Begin PBXBuildFile section */
 		00F965BAFEF01CF84A6C4715 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = F87C8772BFCABBD51BF82E65 /* PrivacyInfo.xcprivacy */; };
 		07D07D7964A177F25B6B31CA /* DepthAnythingV2SmallF16.mlpackage in Sources */ = {isa = PBXBuildFile; fileRef = BC215262CC197339B77A8D54 /* DepthAnythingV2SmallF16.mlpackage */; };
+		2866C99A280A1D6A33B620C8 /* LGPL-2.1.txt in Resources */ = {isa = PBXBuildFile; fileRef = 2527CCC61442E6B841A2263F /* LGPL-2.1.txt */; };
 		2AC710FB3B4383556806BC4F /* DepthEstimator.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB1F3CB3DEF278E97C769162 /* DepthEstimator.swift */; };
+		4BBFB1927EA08A877E3A23B1 /* FFmpegSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D751949D1660235FB109AFB /* FFmpegSource.swift */; };
 		6260554826F2B960FDC2E81D /* PlayerModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E47DA50CEDBCEABDC415C06A /* PlayerModel.swift */; };
+		754552319FC9F0B2550412C1 /* FFmpegDecoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 221A9DFA261BCE367DF9FFE5 /* FFmpegDecoder.swift */; };
 		7AE091A3F6E58199820CE299 /* iOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51DF4D7130B06DCE195D656A /* iOSApp.swift */; };
+		9CF98B9A3618C111123598D3 /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CDAD67F5E8E39822D2CE8AA /* AboutView.swift */; };
 		9F07E7FA4D0DFA9B11903FA4 /* ExternalDisplay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C18454F4C81F889A44557B4 /* ExternalDisplay.swift */; };
 		A6489AB9769FDC4356347F67 /* StereoRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CCD4FFCCB0CCCDA596D18A7 /* StereoRenderer.swift */; };
+		D570E05D1C4B254A24DB76AE /* VideoSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B92925B60BF49CA4B1C2370 /* VideoSource.swift */; };
 		DB07CDF15C29E67672E48D67 /* SharedState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46524392F1349F4005021E55 /* SharedState.swift */; };
 		E7F4E6D1CF95D601D9E23E0A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 616FC748517BA00F58639EDC /* Assets.xcassets */; };
 		F675DE858098CDE24F2124C6 /* PlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CBC07E059260B90A982CB8A /* PlayerView.swift */; };
-		D570E05D1C4B254A24DB76AE /* VideoSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B92925B60BF49CA4B1C2370 /* VideoSource.swift */; };
-		4BBFB1927EA08A877E3A23B1 /* FFmpegSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D751949D1660235FB109AFB /* FFmpegSource.swift */; };
-		754552319FC9F0B2550412C1 /* FFmpegDecoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 221A9DFA261BCE367DF9FFE5 /* FFmpegDecoder.swift */; };
-		9CF98B9A3618C111123598D3 /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CDAD67F5E8E39822D2CE8AA /* AboutView.swift */; };
-		2866C99A280A1D6A33B620C8 /* LGPL-2.1.txt in Resources */ = {isa = PBXBuildFile; fileRef = 2527CCC61442E6B841A2263F /* LGPL-2.1.txt */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		0CDAD67F5E8E39822D2CE8AA /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutView.swift; sourceTree = "<group>"; };
 		1CCD4FFCCB0CCCDA596D18A7 /* StereoRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StereoRenderer.swift; sourceTree = "<group>"; };
+		221A9DFA261BCE367DF9FFE5 /* FFmpegDecoder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FFmpegDecoder.swift; sourceTree = "<group>"; };
+		2527CCC61442E6B841A2263F /* LGPL-2.1.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "LGPL-2.1.txt"; sourceTree = "<group>"; };
 		2CBC07E059260B90A982CB8A /* PlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerView.swift; sourceTree = "<group>"; };
+		3D751949D1660235FB109AFB /* FFmpegSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FFmpegSource.swift; sourceTree = "<group>"; };
 		41FB9144D9FDC347AB023C56 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		46524392F1349F4005021E55 /* SharedState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedState.swift; sourceTree = "<group>"; };
+		4B92925B60BF49CA4B1C2370 /* VideoSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoSource.swift; sourceTree = "<group>"; };
 		51DF4D7130B06DCE195D656A /* iOSApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iOSApp.swift; sourceTree = "<group>"; };
 		616FC748517BA00F58639EDC /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		8C18454F4C81F889A44557B4 /* ExternalDisplay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExternalDisplay.swift; sourceTree = "<group>"; };
 		9999A9917332E8FAFC681EDD /* RMax3DiOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RMax3DiOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		BC215262CC197339B77A8D54 /* DepthAnythingV2SmallF16.mlpackage */ = {isa = PBXFileReference; lastKnownFileType = folder.mlpackage; path = DepthAnythingV2SmallF16.mlpackage; sourceTree = "<group>"; };
 		E47DA50CEDBCEABDC415C06A /* PlayerModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerModel.swift; sourceTree = "<group>"; };
+		E98B77DA244A1B796EF1FCAC /* FFmpeg-Bridging.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "FFmpeg-Bridging.h"; sourceTree = "<group>"; };
 		F87C8772BFCABBD51BF82E65 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		FB1F3CB3DEF278E97C769162 /* DepthEstimator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DepthEstimator.swift; sourceTree = "<group>"; };
-		4B92925B60BF49CA4B1C2370 /* VideoSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "VideoSource.swift"; sourceTree = "<group>"; };
-		3D751949D1660235FB109AFB /* FFmpegSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FFmpegSource.swift"; sourceTree = "<group>"; };
-		221A9DFA261BCE367DF9FFE5 /* FFmpegDecoder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FFmpegDecoder.swift"; sourceTree = "<group>"; };
-		E98B77DA244A1B796EF1FCAC /* FFmpeg-Bridging.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "FFmpeg-Bridging.h"; sourceTree = "<group>"; };
-		0CDAD67F5E8E39822D2CE8AA /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AboutView.swift"; sourceTree = "<group>"; };
-		2527CCC61442E6B841A2263F /* LGPL-2.1.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "LGPL-2.1.txt"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -62,6 +62,17 @@
 				BC215262CC197339B77A8D54 /* DepthAnythingV2SmallF16.mlpackage */,
 			);
 			path = Models;
+			sourceTree = "<group>";
+		};
+		5A4ED0C0FFEE00000000A001 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				FB1F3CB3DEF278E97C769162 /* DepthEstimator.swift */,
+				46524392F1349F4005021E55 /* SharedState.swift */,
+				1CCD4FFCCB0CCCDA596D18A7 /* StereoRenderer.swift */,
+				F87C8772BFCABBD51BF82E65 /* PrivacyInfo.xcprivacy */,
+			);
+			path = Shared;
 			sourceTree = "<group>";
 		};
 		B5D71388509A84411E16FA3E /* RMax3DiOS */ = {
@@ -91,23 +102,12 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
-		5A4ED0C0FFEE00000000A001 /* Shared */ = {
-			isa = PBXGroup;
-			children = (
-				FB1F3CB3DEF278E97C769162 /* DepthEstimator.swift */,
-				46524392F1349F4005021E55 /* SharedState.swift */,
-				1CCD4FFCCB0CCCDA596D18A7 /* StereoRenderer.swift */,
-				F87C8772BFCABBD51BF82E65 /* PrivacyInfo.xcprivacy */,
-			);
-			path = Shared;
-			sourceTree = "<group>";
-		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
 		3A00738C4EF82B1DF033DFE3 /* RMax3DiOS */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = D162087D5447E0A9345EF89C /* Build configuration list for PBXNativeTarget RMax3DiOS */;
+			buildConfigurationList = D162087D5447E0A9345EF89C /* Build configuration list for PBXNativeTarget "RMax3DiOS" */;
 			buildPhases = (
 				78C6E01DEAB368F5C4A74588 /* Sources */,
 				07D0D159B20006AC6509A2E4 /* Resources */,
@@ -259,8 +259,22 @@
 		A5FD8F3E2018236A320D7799 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				COREML_CODEGEN_LANGUAGE = None;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
 				HEADER_SEARCH_PATHS = "$(PROJECT_DIR)/Vendor/FFmpeg/$(PLATFORM_NAME)/include";
+				INFOPLIST_FILE = RMax3DiOS/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = RMax3DiOS;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.video";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.6;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
 				LIBRARY_SEARCH_PATHS = "$(PROJECT_DIR)/Vendor/FFmpeg/$(PLATFORM_NAME)/lib";
+				MARKETING_VERSION = 1.0.0;
 				OTHER_LDFLAGS = (
 					"-lavformat",
 					"-lavcodec",
@@ -270,25 +284,13 @@
 					"-lz",
 					"-liconv",
 				);
-				SWIFT_OBJC_BRIDGING_HEADER = "RMax3DiOS/FFmpeg-Bridging.h";
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_STYLE = Automatic;
-				COREML_CODEGEN_LANGUAGE = None;
-				CURRENT_PROJECT_VERSION = 1;
-				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = "RMax3DiOS/Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				MARKETING_VERSION = 1.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.uheine.rmax3dios;
 				PRODUCT_MODULE_NAME = RMax3DiOS;
 				PRODUCT_NAME = RMax3DiOS;
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "RMax3DiOS/FFmpeg-Bridging.h";
 				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
@@ -296,8 +298,22 @@
 		CE8EB6D50F5B5880AE0B0472 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				COREML_CODEGEN_LANGUAGE = None;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
 				HEADER_SEARCH_PATHS = "$(PROJECT_DIR)/Vendor/FFmpeg/$(PLATFORM_NAME)/include";
+				INFOPLIST_FILE = RMax3DiOS/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = RMax3DiOS;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.video";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.6;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
 				LIBRARY_SEARCH_PATHS = "$(PROJECT_DIR)/Vendor/FFmpeg/$(PLATFORM_NAME)/lib";
+				MARKETING_VERSION = 1.0.0;
 				OTHER_LDFLAGS = (
 					"-lavformat",
 					"-lavcodec",
@@ -307,25 +323,13 @@
 					"-lz",
 					"-liconv",
 				);
-				SWIFT_OBJC_BRIDGING_HEADER = "RMax3DiOS/FFmpeg-Bridging.h";
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_STYLE = Automatic;
-				COREML_CODEGEN_LANGUAGE = None;
-				CURRENT_PROJECT_VERSION = 1;
-				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = "RMax3DiOS/Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				MARKETING_VERSION = 1.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.uheine.rmax3dios;
 				PRODUCT_MODULE_NAME = RMax3DiOS;
 				PRODUCT_NAME = RMax3DiOS;
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "RMax3DiOS/FFmpeg-Bridging.h";
 				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
@@ -412,7 +416,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
-		D162087D5447E0A9345EF89C /* Build configuration list for PBXNativeTarget RMax3DiOS */ = {
+		D162087D5447E0A9345EF89C /* Build configuration list for PBXNativeTarget "RMax3DiOS" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A5FD8F3E2018236A320D7799 /* Debug */,
