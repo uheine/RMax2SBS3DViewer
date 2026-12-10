@@ -20,6 +20,7 @@ struct PlayerView: View {
                 VStack(spacing: 10) {
                     PreviewView(model: model)
                         .aspectRatio(32 / 9, contentMode: .fit)
+                        .frame(maxWidth: .infinity)
                         .clipShape(RoundedRectangle(cornerRadius: 8))
                     if let title = model.videoTitle {
                         Text(title).font(.headline).lineLimit(1)
@@ -42,6 +43,8 @@ struct PlayerView: View {
                 }
                 .padding(.horizontal)
                 .padding(.bottom, 6)
+                // Vorrang vor der Form, sonst drückt sie die Vorschau auf Briefmarkengröße.
+                .layoutPriority(1)
 
                 Form {
                     Section {
